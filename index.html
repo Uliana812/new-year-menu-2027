@@ -50,8 +50,8 @@ main{background:radial-gradient(ellipse at 50% 0%,#23543f 0,transparent 36rem),v
 <div class="field"><label for="drinks">Какие напитки ты предпочитаешь?</label><textarea id="drinks" name="drinks" maxlength="1500" placeholder="Напиши свои пожелания"></textarea></div>
 <div class="field"><label for="dislikes">Какие продукты ты не любишь?</label><textarea id="dislikes" name="dislikes" maxlength="1500" placeholder="Что не стоит добавлять"></textarea></div>
 <div class="field"><label for="allergies">Есть ли у тебя аллергии или непереносимость продуктов?</label><textarea id="allergies" name="allergies" maxlength="1500" placeholder="Если нет — можешь оставить поле пустым"></textarea><small>Указывай только то, что организатору нужно знать для приготовления еды.</small></div>
-<div class="form-actions"><button class="primary" type="submit" id="submitBtn">Сохранить мой выбор ✦</button><button type="button" class="secondary" id="copyBtn">Скопировать ответ</button></div>
-<p class="test-note" id="testNote">Пока анкета работает в тестовом режиме: ответ сохраняется на этом устройстве. Его можно скопировать и самостоятельно отправить организатору.</p>
+<div class="form-actions"><button class="primary" type="submit" id="submitBtn">Отправить мой выбор ✦</button><button type="button" class="secondary" id="copyBtn">Скопировать ответ</button></div>
+<p class="test-note" id="testNote">Анкету получит организатор праздника. Остальные гости не увидят твои ответы. Если отправка не получится, можно скопировать анкету и передать её самостоятельно.</p>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 </section>
 </form>
@@ -115,6 +115,7 @@ function getResponse(){const result={};for(const field of fields){result[field]=
 function display(msg,error=false){status.textContent=msg;status.classList.toggle('error',error);status.classList.add('show')}
 function restore(){
  try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(!saved)return;
+ localStorage.removeItem(key);
  for(const f of fields)if(typeof saved[f]==='string')form.elements[f].value=saved[f];
  for(const el of form.querySelectorAll('input[name=vote]'))el.checked=Array.isArray(saved.votes)&&saved.votes.includes(el.value);
  }catch(e){}updateCount();
@@ -122,11 +123,42 @@ function restore(){
 restore();updateCount();
 form.addEventListener('change',updateCount);
 document.getElementById('resetVotes').addEventListener('click',()=>{for(const el of form.querySelectorAll('input[name=vote]'))el.checked=false;updateCount()});
-form.addEventListener('submit',e=>{
- e.preventDefault();const response=getResponse();
+// The public key identifies the browser application; database RLS permits inserts only.
+const SUPABASE_URL='https://nblfmlsenassxhgjqovs.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ELSWyJ2Js1b5ERweLCufUg_PqU5bW8x';
+const submitBtn=document.getElementById('submitBtn');
+let sending=false;
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(sending)return;
+ const response=getResponse();
  if(!response.name){form.elements.name.setCustomValidity('Напиши своё имя');form.elements.name.reportValidity();return}
- try{localStorage.setItem(key,JSON.stringify(response));display('Спасибо, '+response.name+'! Твой выбор сохранён на этом устройстве. Чтобы организатор получил его, скопируй ответ и отправь самостоятельно.')}
- catch(err){display('Не получилось сохранить ответ в браузере. Попробуй скопировать его и отправить организатору.',true)}
+ const payload={
+  ...response,
+  votes:allDishes.filter(d=>response.votes.includes(d[0])).map(d=>d[1])
+ };
+ sending=true;submitBtn.disabled=true;submitBtn.textContent='Отправляем…';
+ display('Отправляем твой выбор организатору…');
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),20000);
+ try{
+  const result=await fetch(SUPABASE_URL+'/rest/v1/guest_responses',{
+   method:'POST',
+   headers:{'apikey':SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+   body:JSON.stringify(payload),signal:controller.signal
+  });
+  if(result.ok){
+   try{localStorage.removeItem(key)}catch(_){}
+   display('Спасибо, '+response.name+'! Твоя анкета успешно отправлена организатору. До встречи за праздничным столом! ✦');
+  }else if(result.status===409){
+   display('Анкета с таким именем уже отправлена. Если ты хочешь изменить выбор, обратись к организатору. Если это другой гость с таким же именем — добавь свою фамилию или уточнение.',true);
+  }else{
+   display('Не удалось отправить анкету. Твои ответы остались в форме. Попробуй ещё раз или скопируй ответ для организатора.',true);
+  }
+ }catch(err){
+  display('Не удалось подтвердить отправку. Проверь интернет и попробуй ещё раз. Если анкета уже была получена, сайт сообщит об этом.',true);
+ }finally{
+  clearTimeout(timeout);sending=false;submitBtn.disabled=false;submitBtn.textContent='Отправить мой выбор ✦';
+ }
 });
 form.elements.name.addEventListener('input',()=>form.elements.name.setCustomValidity(''));
 function responseText(r){const selected=allDishes.filter(d=>r.votes.includes(d[0])).map(d=>'• '+d[1]).join('\n')||'Не выбрано';return ['Новогоднее меню — '+r.name,'Выбранные блюда:\n'+selected,'Дополнительные блюда: '+(r.suggestions||'—'),'Напитки: '+(r.drinks||'—'),'Нелюбимые продукты: '+(r.dislikes||'—'),'Аллергии и непереносимость: '+(r.allergies||'—')].join('\n\n')}
