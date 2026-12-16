@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наш Новый год 2027</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #101c18;
+    color: #f5ead5;
+}
+
+header {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #173b2c, #10221b);
+    border-bottom: 1px solid #b99a59;
+}
+
+header .date {
+    color: #d7bd80;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+header h1 {
+    font-size: clamp(36px, 7vw, 65px);
+    margin: 25px 0;
+    font-weight: normal;
+}
+
+header p {
+    color: #d9cdb6;
+    font-size: 17px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+    background: #14251e;
+}
+
+nav a {
+    color: #e4d3ad;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+section {
+    max-width: 1050px;
+    margin: auto;
+    padding: 65px 22px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 34px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #b6a98f;
+    margin-bottom: 40px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #1b3026;
+    border: 1px solid #435b45;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #c4a66a;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    font-size: 21px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #c3b9a5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 15px;
+    color: #e3c782;
+    font-size: 12px;
+}
+
+.form-box {
+    max-width: 650px;
+    margin: auto;
+    background: #1b3026;
+    padding: 30px;
+    border: 1px solid #806c45;
+    border-radius: 14px;
+}
+
+label {
+    display: block;
+    margin: 20px 0 8px;
+    color: #e5d4ae;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #536957;
+    border-radius: 7px;
+    background: #10221b;
+    color: white;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #b69a60;
+    color: #14251e;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d1b879;
+}
+
+.vote-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    margin: 10px 0;
+    background: #263d30;
+    border-radius: 7px;
+}
+
+.vote-option input {
+    width: auto;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    background: #0b1511;
+    color: #b69a60;
+}
+
+#message {
+    margin-top: 20px;
+    text-align: center;
+    color: #d9c47d;
+}
+
+@media(max-width: 500px) {
+    header {
+        padding: 45px 15px;
+    }
+
+    section {
+        padding: 45px 16px;
+    }
+
+    .form-box {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="date">31 ДЕКАБРЯ · 2026</div>
+    <h1>Наш Новый год ✨</h1>
+    <p>Самый тёплый праздник в кругу близких</p>
+</header>
+
+<nav>
+    <a href="#menu">Наше меню</a>
+    <a href="#vote">Голосование</a>
+    <a href="#guest">Пожелания</a>
+</nav>
+
+<section id="menu">
+    <h2>Праздничное меню</h2>
+    <p class="subtitle">Блюда, которые мы уже запланировали</p>
+
+    <div class="menu">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Оливье">
+            <div class="card-content">
+                <h3>Оливье</h3>
+                <p>Традиционный новогодний салат.</p>
+                <span class="badge">✦ Обязательно будет</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Салат">
+            <div class="card-content">
+                <h3>Селёдка под шубой</h3>
+                <p>Любимая праздничная классика.</p>
+                <span class="badge">✦ Обязательно будет</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Винегрет">
+            <div class="card-content">
+                <h3>Винегрет</h3>
+                <p>Свекла, овощи и солёные огурчики.</p>
+                <span class="badge">✦ Обязательно будет</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1532634896-26909d0d4b44?w=600" alt="Курица">
+            <div class="card-content">
+                <h3>Курица с картошкой</h3>
+                <p>Запечённая курочка с золотистой корочкой.</p>
+                <span class="badge">✦ Обязательно будет</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?w=600" alt="Закуски">
+            <div class="card-content">
+                <h3>Тарталетки с икрой</h3>
+                <p>Праздничная закуска.</p>
+                <span class="badge">✦ На согласовании</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="vote">
+    <h2>Выбираем закуски</h2>
+    <p class="subtitle">Какие дополнительные блюда ты хотел бы видеть?</p>
+
+    <div class="form-box">
+        <form id="voteForm">
+
+            <label class="vote-option">
+                <input type="checkbox" name="vote" value="Рулетики с красной рыбой">
+                Рулетики с красной рыбой
+            </label>
+
+            <label class="vote-option">
+                <input type="checkbox" name="vote" value="Фаршированные яйца">
+                Фаршированные яйца
+            </label>
+
+            <label class="vote-option">
+                <input type="checkbox" name="vote" value="Канапе с сыром">
+                Канапе с сыром
+            </label>
+
+            <label class="vote-option">
+                <input type="checkbox" name="vote" value="Мясная и сырная нарезка">
+                Мясная и сырная нарезка
+            </label>
+
+            <label class="vote-option">
+                <input type="checkbox" name="vote" value="Брускетты">
+                Брускетты
+            </label>
+
+        </form>
+    </div>
+</section>
+
+<section id="guest">
+    <h2>Твои пожелания</h2>
+    <p class="subtitle">Давай сделаем праздничный стол идеальным для всех!</p>
+
+    <div class="form-box">
+
+        <form id="guestForm">
+
+            <label>Как тебя зовут?</label>
+            <input type="text" name="name" required placeholder="Твоё имя">
+
+            <label>Какие продукты ты любишь?</label>
+            <textarea name="likes" placeholder="Напиши свои любимые продукты"></textarea>
+
+            <label>Какие продукты ты не любишь?</label>
+            <textarea name="dislikes" placeholder="Что не стоит добавлять в меню?"></textarea>
+
+            <label>Есть ли аллергии или непереносимость?</label>
+            <textarea name="allergies" placeholder="Например, лактоза, орехи и другое"></textarea>
+
+            <label>Что бы ты хотел добавить на стол?</label>
+            <textarea name="wishes" placeholder="Твои идеи и предложения"></textarea>
+
+            <label>Какие напитки предпочитаешь?</label>
+            <textarea name="drinks" placeholder="Напитки и пожелания"></textarea>
+
+            <button type="submit">Отправить пожелания ✨</button>
+
+            <div id="message"></div>
+
+        </form>
+
+    </div>
+</section>
+
+<footer>
+    С любовью и теплом · Новый год 2027 ✨
+</footer>
+
+<script>
+document.getElementById("guestForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const guest = Object.fromEntries(new FormData(this).entries());
+
+    const votes = Array.from(
+        document.querySelectorAll('input[name="vote"]:checked')
+    ).map(item => item.value);
+
+    guest.votes = votes;
+
+    const guests = JSON.parse(localStorage.getItem("newYearGuests") || "[]");
+
+    guests.push(guest);
+
+    localStorage.setItem("newYearGuests", JSON.stringify(guests));
+
+    document.getElementById("message").textContent =
+        "Спасибо! Твои пожелания сохранены на этом устройстве ❤️";
+
+    this.reset();
+
+    document.querySelectorAll('input[name="vote"]').forEach(item => {
+        item.checked = false;
+    });
+});
+</script>
+
+</body>
+</html>
